@@ -1,0 +1,14 @@
+{
+  "name": "husenef-portfolio",
+  "private": true,
+  "description": "Static build inputs for the portfolio page. Run `npm run build:assets` and commit the output in assets/.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/styles.css -o assets/styles.css --minify",
+    "build:lucide": "cp node_modules/lucide/dist/umd/lucide.min.js assets/lucide.min.js",
+    "build:assets": "npm run build:css && npm run build:lucide"
+  },
+  "devDependencies": {
+    "lucide": "1.84.0",
+    "tailwindcss": "3.4.17"
+  }
+}
