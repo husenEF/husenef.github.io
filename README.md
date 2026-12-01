@@ -8,7 +8,8 @@ Personal portfolio and web page of **Husen Efendi** (Software Engineer & Fronten
 ## ✨ Features
 - **Bilingual (EN / ID)**: Instant multi-language switching between English and Bahasa Indonesia.
 - **Privacy-First**: No personal phone number, private email, or home address on the page. Contact goes through a forwarding address (hello@husenef.my.id) and GitHub.
-- **Print / Save as PDF**: Clean browser print styling for saving a resume copy on demand.
+- **Print / Save as PDF**: Print styles turn the page into a plain white resume (no nav, toggles or decoration; link URLs printed; cards never split across pages), whichever theme is on screen.
+- **Accessible**: Skip link, visible keyboard focus, `#` links on section and item headings, WCAG AA contrast in both themes, announced state for the menu, filters and toggles, and `prefers-reduced-motion` support. Check with axe before merging style changes.
 - **Dark / Light Mode**: Seamless theme switching with saved user preferences.
 - **Responsive & Modern**: Built with Tailwind CSS, Lucide icons, and modern typography.
 - **No third-party scripts**: Tailwind is prebuilt and Lucide is self-hosted, so `vercel.json` can send a strict Content-Security-Policy (`script-src 'self'`) plus HSTS and the other security headers.
