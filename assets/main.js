@@ -1,3 +1,37 @@
+// ==========================================
+// GITHUB PAGES COPY -> REAL SITE
+// ==========================================
+// GitHub Pages serves this same branch at husenef.github.io, but it cannot send
+// the CSP / X-Frame-Options headers that vercel.json sets, so that copy can be
+// framed and is only a duplicate. Send its visitors to the Vercel site instead.
+// Only the root page loads this file; the guard on the path keeps it that way
+// if it is ever included elsewhere (/Absensi-Bocil/ has its own redirect, and
+// project pages such as /classsync/ live in other repositories).
+(function () {
+  if (location.hostname !== 'husenef.github.io') return;
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+
+  var target = 'https://www.husenef.my.id' + location.pathname + location.search + location.hash;
+
+  // Hide the stale copy while the browser navigates away.
+  document.documentElement.style.visibility = 'hidden';
+
+  if (window.top !== window.self) {
+    // Framed: try to take the whole tab to the real site. Browsers refuse a
+    // cross-origin top navigation without a user gesture (Chrome throws), so
+    // the frame also navigates itself below: the real site sends
+    // frame-ancestors 'none', so the framer is left with an error page
+    // instead of a clickable copy.
+    try {
+      window.top.location.replace(target);
+    } catch (e) {
+      // blocked; the frame navigation below still applies
+    }
+  }
+
+  location.replace(target);
+})();
+
 // Initialize Lucide icons
 lucide.createIcons();
 
