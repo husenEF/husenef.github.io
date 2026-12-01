@@ -254,7 +254,6 @@ const translations = {
     "contact.ctaGitHub": "Open GitHub Profile",
     "contact.ctaPrint": "Print / Save CV as PDF",
 
-    "footer.tag": "Crafted for GitHub Pages.",
     "footer.backToTop": "Back to top"
   },
   id: {
@@ -431,7 +430,6 @@ const translations = {
     "contact.ctaGitHub": "Buka Profil GitHub",
     "contact.ctaPrint": "Cetak / Simpan CV (PDF)",
 
-    "footer.tag": "Dibuat untuk GitHub Pages.",
     "footer.backToTop": "Kembali ke atas"
   }
 };
