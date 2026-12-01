@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="motion-safe:scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,11 +28,12 @@
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-[#0b0f19] dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-brand-500 selection:text-white">
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
 
   <!-- Background Decorative Glows -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-grid-pattern opacity-70"></div>
-  <div class="fixed top-0 left-1/4 w-96 h-96 bg-brand-500/10 dark:bg-brand-500/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed top-1/3 right-10 w-80 h-80 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="decor fixed inset-0 pointer-events-none overflow-hidden z-0 bg-grid-pattern opacity-70" aria-hidden="true"></div>
+  <div class="decor fixed top-0 left-1/4 w-96 h-96 bg-brand-500/10 dark:bg-brand-500/15 rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
+  <div class="decor fixed top-1/3 right-10 w-80 h-80 bg-accent-500/10 dark:bg-accent-500/15 rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
 
   <!-- NAVIGATION -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-[#0b0f19]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
@@ -48,7 +49,7 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <nav aria-label="Main" data-i18n-label="a11y.navMain" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav.about">About</a>
         <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav.experience">Experience</a>
         <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav.projects">Projects</a>
@@ -60,61 +61,55 @@
       <!-- Action Buttons -->
       <div class="flex items-center gap-2.5">
         <!-- Language Switcher (EN / ID) -->
-        <button id="lang-toggle" aria-label="Toggle language" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 shadow-sm">
+        <button type="button" id="lang-toggle" aria-label="EN / ID: Switch to Bahasa Indonesia" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 shadow-sm">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-500"></i>
           <span id="lang-label">EN / ID</span>
         </button>
 
         <!-- Dark/Light Theme Toggle -->
-        <button id="theme-toggle" aria-label="Toggle theme" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm">
+        <button type="button" id="theme-toggle" aria-label="Switch to light mode" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
         </button>
 
         <!-- Print / Export CV Button -->
-        <button type="button" data-action="print" aria-label="Print CV" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-500/30 transition-all hover:-translate-y-0.5">
+        <button type="button" data-action="print" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-500/30 transition-all hover:-translate-y-0.5">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
           <span data-i18n="nav.printCV">Print CV</span>
         </button>
 
         <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300">
+        <button type="button" id="mobile-menu-btn" aria-label="Menu" data-i18n-label="a11y.menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] px-4 py-4 space-y-3">
-      <a href="#about" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.about">About</a>
-      <a href="#experience" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.experience">Experience</a>
-      <a href="#projects" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.projects">Projects</a>
-      <a href="#skills" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.skills">Skills</a>
-      <a href="#mentorship" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.mentorship">Mentorship</a>
-      <a href="#contact" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-500" data-i18n="nav.contact">Contact</a>
-      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex gap-2">
-        <button type="button" data-action="print" class="inline-flex items-center gap-2 w-full justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-brand-600 text-white">
-          <i data-lucide="printer" class="w-4 h-4"></i>
-          <span data-i18n="nav.printCV">Print CV</span>
-        </button>
-      </div>
-    </div>
+    <nav id="mobile-menu" aria-label="Mobile" data-i18n-label="a11y.navMobile" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] px-4 py-4 space-y-3">
+      <a href="#about" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.about">About</a>
+      <a href="#experience" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.experience">Experience</a>
+      <a href="#projects" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.skills">Skills</a>
+      <a href="#mentorship" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.mentorship">Mentorship</a>
+      <a href="#contact" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400" data-i18n="nav.contact">Contact</a>
+    </nav>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20 sm:space-y-28">
+  <main id="main-content" tabindex="-1" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20 sm:space-y-28">
 
     <!-- HERO SECTION -->
     <section id="hero" class="pt-4 sm:pt-8 flex flex-col md:flex-row items-center gap-10 md:gap-14">
       <div class="flex-1 space-y-6 text-center md:text-left">
         <!-- Status Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span data-i18n="hero.status">Open to Software Engineering & Frontend Opportunities</span>
         </div>
 
         <div class="space-y-2">
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-            <span data-i18n="hero.greeting">Hi, I'm</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-500 to-accent-500">Husen Efendi</span>
+            <span data-i18n="hero.greeting">Hi, I'm</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-500 to-accent-600 dark:from-brand-400 dark:to-accent-500">Husen Efendi</span>
           </h1>
           <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300" data-i18n="hero.role">
             Senior Software Engineer & Frontend Specialist
@@ -149,24 +144,20 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <span data-i18n="hero.github">GitHub Profile</span>
           </a>
-          <button type="button" data-action="print" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white/70 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 font-medium text-sm transition-all hover:-translate-y-0.5">
-            <i data-lucide="printer" class="w-4 h-4 text-brand-500"></i>
-            <span data-i18n="hero.printCV">Print / Save CV</span>
-          </button>
         </div>
       </div>
 
       <!-- Avatar & Profile Visual -->
       <div class="relative flex-shrink-0">
-        <div class="absolute -inset-1.5 bg-gradient-to-tr from-brand-600 via-indigo-500 to-accent-500 rounded-3xl blur-xl opacity-60 dark:opacity-40 animate-pulse"></div>
+        <div aria-hidden="true" class="decor absolute -inset-1.5 bg-gradient-to-tr from-brand-600 via-indigo-500 to-accent-500 rounded-3xl blur-xl opacity-60 dark:opacity-40 animate-pulse"></div>
         <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-2 border-white/60 dark:border-slate-700 bg-slate-900 shadow-2xl">
           <img src="assets/avatar.jpg" alt="Husen Efendi" class="w-full h-full object-cover object-center" />
         </div>
         <!-- Tech floating badges -->
-        <div class="absolute -bottom-3 -left-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg text-xs font-mono font-semibold text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
+        <div class="print-hide absolute -bottom-3 -left-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg text-xs font-mono font-semibold text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
           <i data-lucide="code-2" class="w-3.5 h-3.5"></i> <span data-i18n="hero.badgeYears">11+ Years Dev</span>
         </div>
-        <div class="absolute -top-3 -right-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg text-xs font-mono font-semibold text-accent-600 dark:text-accent-400 flex items-center gap-1.5">
+        <div class="print-hide absolute -top-3 -right-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg text-xs font-mono font-semibold text-accent-700 dark:text-accent-400 flex items-center gap-1.5">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> React Native
         </div>
       </div>
@@ -175,30 +166,30 @@
     <!-- METRICS STRIP -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-white/60 dark:bg-slate-800/40 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
       <div class="text-center p-3">
-        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500 font-mono">11+</div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500 dark:from-brand-400 font-mono">11+</div>
         <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium" data-i18n="metrics.years">Years Experience</div>
       </div>
       <div class="text-center p-3 border-l border-slate-200 dark:border-slate-800">
-        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-accent-500 font-mono">5+</div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-accent-600 dark:to-accent-500 font-mono">5+</div>
         <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium" data-i18n="metrics.modernJs">Years React & Vue</div>
       </div>
       <div class="text-center p-3 border-l border-slate-200 dark:border-slate-800">
-        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-teal-400 font-mono">20+</div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-accent-600 to-teal-600 dark:from-accent-500 dark:to-teal-400 font-mono">20+</div>
         <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium" data-i18n="metrics.shipped">Shipped Applications</div>
       </div>
       <div class="text-center p-3 border-l border-slate-200 dark:border-slate-800">
-        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-400 font-mono">500+</div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600 dark:from-teal-400 dark:to-emerald-400 font-mono">500+</div>
         <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium" data-i18n="metrics.trained">Developers Trained</div>
       </div>
     </section>
 
     <!-- ABOUT & TECHNICAL SUMMARY -->
-    <section id="about" class="space-y-8">
+    <section id="about" aria-labelledby="about-heading" class="space-y-8">
       <div class="space-y-2">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
           <i data-lucide="user-check" class="w-3.5 h-3.5"></i> <span data-i18n="about.pill">Profile Overview</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight" data-i18n="about.title">Technical Summary</h2>
+        <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"><span data-i18n="about.title">Technical Summary</span><a class="heading-anchor" href="#about-heading" aria-label="Link to Technical Summary section" data-anchor="section">#</a></h2>
         <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-3xl" data-i18n="about.description">
           A track record spanning over a decade of delivering commercial software, modern web platforms, mobile solutions, and leading technical trainings.
         </p>
@@ -224,7 +215,7 @@
 
         <!-- Card 2: Mobile & Hybrid -->
         <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-accent-500/40 transition-all hover:shadow-lg hover:-translate-y-1 space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-accent-500/10 dark:bg-accent-500/20 text-accent-600 dark:text-accent-400 flex items-center justify-center">
+          <div class="w-12 h-12 rounded-xl bg-accent-500/10 dark:bg-accent-500/20 text-accent-700 dark:text-accent-400 flex items-center justify-center">
             <i data-lucide="smartphone" class="w-6 h-6"></i>
           </div>
           <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="about.card2Title">Mobile & Hardware I/O</h3>
@@ -259,12 +250,12 @@
     </section>
 
     <!-- WORK EXPERIENCE TIMELINE -->
-    <section id="experience" class="space-y-8">
+    <section id="experience" aria-labelledby="experience-heading" class="space-y-8">
       <div class="space-y-2">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> <span data-i18n="exp.pill">Career Journey</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight" data-i18n="exp.title">Work Experience</h2>
+        <h2 id="experience-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"><span data-i18n="exp.title">Work Experience</span><a class="heading-anchor" href="#experience-heading" aria-label="Link to Work Experience section" data-anchor="section">#</a></h2>
         <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="exp.description">
           Proven history of working with international engineering teams and delivering production-ready platforms.
         </p>
@@ -278,10 +269,10 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item1Role">Front End Developer</h3>
+                <h3 id="exp-sera-global" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item1Role">Front End Developer</span><a class="heading-anchor" href="#exp-sera-global" aria-label="Link to Front End Developer at Sera Global" data-anchor="role" data-anchor-context="Sera Global">#</a></h3>
                 <div class="text-brand-600 dark:text-brand-400 font-semibold text-sm">Sera Global</div>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-300 w-fit" data-i18n="exp.item1Date">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-white w-fit" data-i18n="exp.item1Date">
                 Dec 2025 — Present
               </span>
             </div>
@@ -306,7 +297,7 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item2Role">Front End Developer</h3>
+                <h3 id="exp-softwareseni" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item2Role">Front End Developer</span><a class="heading-anchor" href="#exp-softwareseni" aria-label="Link to Front End Developer at Softwareseni" data-anchor="role" data-anchor-context="Softwareseni">#</a></h3>
                 <div class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Softwareseni</div>
               </div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit" data-i18n="exp.item2Date">
@@ -336,8 +327,8 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-accent-500/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item3Role">Associate Trainer</h3>
-                <div class="text-accent-600 dark:text-accent-400 font-semibold text-sm">Refactory</div>
+                <h3 id="exp-refactory-trainer" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item3Role">Associate Trainer</span><a class="heading-anchor" href="#exp-refactory-trainer" aria-label="Link to Associate Trainer at Refactory" data-anchor="role" data-anchor-context="Refactory">#</a></h3>
+                <div class="text-accent-700 dark:text-accent-400 font-semibold text-sm">Refactory</div>
               </div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit" data-i18n="exp.item3Date">
                 Jul 2020 — Jul 2021
@@ -363,7 +354,7 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-400/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item4Role">React Native Developer</h3>
+                <h3 id="exp-refactory-react-native" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item4Role">React Native Developer</span><a class="heading-anchor" href="#exp-refactory-react-native" aria-label="Link to React Native Developer at Refactory" data-anchor="role" data-anchor-context="Refactory">#</a></h3>
                 <div class="text-slate-700 dark:text-slate-300 font-semibold text-sm">Refactory</div>
               </div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit" data-i18n="exp.item4Date">
@@ -388,7 +379,7 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-400/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item5Role">Web Developer</h3>
+                <h3 id="exp-marketbiz" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item5Role">Web Developer</span><a class="heading-anchor" href="#exp-marketbiz" aria-label="Link to Web Developer at Marketbiz" data-anchor="role" data-anchor-context="Marketbiz">#</a></h3>
                 <div class="text-slate-700 dark:text-slate-300 font-semibold text-sm">Marketbiz</div>
               </div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit" data-i18n="exp.item5Date">
@@ -414,7 +405,7 @@
           <div class="p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-400/40 transition-colors shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp.item6Role">Junior Web Developer</h3>
+                <h3 id="exp-indosoft" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="exp.item6Role">Junior Web Developer</span><a class="heading-anchor" href="#exp-indosoft" aria-label="Link to Junior Web Developer at Indosoft" data-anchor="role" data-anchor-context="Indosoft">#</a></h3>
                 <div class="text-slate-700 dark:text-slate-300 font-semibold text-sm">Indosoft</div>
               </div>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit" data-i18n="exp.item6Date">
@@ -437,26 +428,28 @@
     </section>
 
     <!-- FEATURED PROJECTS -->
-    <section id="projects" class="space-y-8">
+    <section id="projects" aria-labelledby="projects-heading" class="space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
             <i data-lucide="layers" class="w-3.5 h-3.5"></i> <span data-i18n="projects.pill">Showcase</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight" data-i18n="projects.title">Featured Projects & Systems</h2>
+          <h2 id="projects-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"><span data-i18n="projects.title">Featured Projects & Systems</span><a class="heading-anchor" href="#projects-heading" aria-label="Link to Featured Projects &amp; Systems section" data-anchor="section">#</a></h2>
           <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl" data-i18n="projects.description">
             Selected projects highlighting architectural leadership, custom implementations, and full-stack solutions.
           </p>
         </div>
 
         <!-- Filter tabs -->
-        <div class="flex flex-wrap gap-2 text-xs font-mono" id="project-filters">
-          <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg bg-brand-600 text-white font-medium transition-colors" data-i18n="projects.filterAll">All</button>
-          <button data-filter="web" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Web</button>
-          <button data-filter="mobile" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Mobile & IoT</button>
-          <button data-filter="fullstack" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Fullstack</button>
+        <div class="flex flex-wrap gap-2 text-xs font-mono" id="project-filters" role="group" aria-label="Filter projects" data-i18n-label="projects.filterLabel">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-3 py-1.5 rounded-lg bg-brand-600 text-white font-medium transition-colors" data-i18n="projects.filterAll">All</button>
+          <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Web</button>
+          <button type="button" data-filter="mobile" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Mobile & IoT</button>
+          <button type="button" data-filter="fullstack" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Fullstack</button>
         </div>
       </div>
+
+      <p id="projects-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
 
@@ -465,9 +458,9 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-purple-500/10 text-purple-600 dark:text-purple-400 font-medium" data-i18n="p1.badge">Enterprise Platform</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="p1.role">Project Lead</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p1.role">Project Lead</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p1.title">WordPress Multisite MLM Platform</h3>
+            <h3 id="project-mlm-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p1.title">WordPress Multisite MLM Platform</span><a class="heading-anchor" href="#project-mlm-platform" aria-label="Link to WordPress Multisite MLM Platform" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p1.desc">
               Architected and led the development of a multi-tenant WordPress Multisite network enabling dynamic creation of subdomains with individual user themes for recruitment and sales. Built a custom plugin utilizing the WooCommerce REST API to centralize catalog items, transactions, and downline stockist orders on the main hub.
             </p>
@@ -487,9 +480,9 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium" data-i18n="p2.badge">Fleet Management</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="p2.role">From Scratch</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p2.role">From Scratch</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p2.title">Bus Fleet & Vehicle Service System</h3>
+            <h3 id="project-bus-fleet" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p2.title">Bus Fleet & Vehicle Service System</span><a class="heading-anchor" href="#project-bus-fleet" aria-label="Link to Bus Fleet & Vehicle Service System" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p2.desc">
               Designed and built from scratch an enterprise management system to record and track all repair, maintenance, and diagnostics performed on buses. Implemented an independently deployable decoupled architecture with a Lumen (Laravel micro-framework) REST API backend and a responsive Vue.js frontend, ensuring seamless expansion for mobile field workers.
             </p>
@@ -508,10 +501,10 @@
         <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium" data-i18n="p3.badge">Social & Community</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="p3.role">Full Testing Suite</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="p3.badge">Social & Community</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p3.role">Full Testing Suite</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p3.title">Business Community & Social Platform</h3>
+            <h3 id="project-social-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p3.title">Business Community & Social Platform</span><a class="heading-anchor" href="#project-social-platform" aria-label="Link to Business Community & Social Platform" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p3.desc">
               Developed an interactive social platform tailored for business networks featuring timelines, group-based feeds, courses, and blogs. Built with React.js frontend integrated with the Amity Social Engine, Hapi.js backend services, and Strapi CMS. Containerized with Docker and tested with Cypress E2E test suites across all key pages.
             </p>
@@ -532,10 +525,10 @@
         <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="mobile">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium" data-i18n="p4.badge">Mobile & Hardware Kiosk</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="p4.role">Google Play Store</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-400 font-medium" data-i18n="p4.badge">Mobile & Hardware Kiosk</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p4.role">Google Play Store</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p4.title">Hotel Self-Check-In Kiosk & HR Mobile Suite</h3>
+            <h3 id="project-hotel-kiosk" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p4.title">Hotel Self-Check-In Kiosk & HR Mobile Suite</span><a class="heading-anchor" href="#project-hotel-kiosk" aria-label="Link to Hotel Self-Check-In Kiosk & HR Mobile Suite" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p4.desc">
               Built contactless self-check-in mobile hardware for hotels, integrating selfie camera capture and physical ID card scanner devices. In addition, developed and shipped an internal enterprise HR mobile app released on Google Play Store featuring check-in/out, GPS/photo verification, payroll summaries, and leave management.
             </p>
@@ -554,13 +547,13 @@
         <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-medium" data-i18n="p5.badge">Open Source Utility</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-medium" data-i18n="p5.badge">Open Source Utility</span>
               <a href="https://github.com/husenEF/mini-invoice" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
                 <span data-i18n="projects.viewRepo">View Repo</span>
                 <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p5.title">Mini Invoice App</h3>
+            <h3 id="project-mini-invoice" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p5.title">Mini Invoice App</span><a class="heading-anchor" href="#project-mini-invoice" aria-label="Link to Mini Invoice App" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p5.desc">
               Lightweight, fast invoice generation and tracking tool crafted for freelancers and small teams. Generates clean client invoices with automated calculations and downloadable print-ready formats.
             </p>
@@ -584,7 +577,7 @@
                 <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="p6.title">ClaudeUsageBar for macOS</h3>
+            <h3 id="project-claude-usage-bar" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p6.title">ClaudeUsageBar for macOS</span><a class="heading-anchor" href="#project-claude-usage-bar" aria-label="Link to ClaudeUsageBar for macOS" data-anchor="item">#</a></h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p6.desc">
               A native macOS menu bar application to monitor AI prompt limits and usage quotas in real-time, designed for developer productivity and seamless workflow visibility.
             </p>
@@ -602,12 +595,12 @@
     </section>
 
     <!-- SKILLS MATRIX -->
-    <section id="skills" class="space-y-8">
+    <section id="skills" aria-labelledby="skills-heading" class="space-y-8">
       <div class="space-y-2">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
           <i data-lucide="wrench" class="w-3.5 h-3.5"></i> <span data-i18n="skills.pill">Toolset & Expertise</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight" data-i18n="skills.title">Skills & Tech Stack</h2>
+        <h2 id="skills-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight"><span data-i18n="skills.title">Skills & Tech Stack</span><a class="heading-anchor" href="#skills-heading" aria-label="Link to Skills &amp; Tech Stack section" data-anchor="section">#</a></h2>
         <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="skills.description">
           A comprehensive overview of technologies and tools honed over 11+ years of building software.
         </p>
@@ -624,57 +617,57 @@
           <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-center justify-between">
               <span>React.js</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.reactExp">5+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.reactExp">5+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Vue.js / Composition</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.vueExp">5+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.vueExp">5+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>TypeScript / ES6+</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.tsExp">8+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.tsExp">8+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Tailwind CSS</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.advanced">Advanced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.advanced">Advanced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Material UI</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.experienced">Experienced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.experienced">Experienced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>HTML5 / SASS / CSS3</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.htmlExp">11+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.htmlExp">11+ yrs</span>
             </li>
           </ul>
         </div>
 
         <!-- Column 2: Mobile -->
         <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 space-y-4">
-          <div class="flex items-center gap-2 text-accent-600 dark:text-accent-400 font-bold text-sm uppercase tracking-wide">
+          <div class="flex items-center gap-2 text-accent-700 dark:text-accent-400 font-bold text-sm uppercase tracking-wide">
             <i data-lucide="smartphone" class="w-4 h-4"></i>
             <span>Mobile</span>
           </div>
           <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-center justify-between">
               <span>React Native</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.rnExp">3+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.rnExp">3+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Expo Ecosystem</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.experienced">Experienced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.experienced">Experienced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Google Play Releases</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.production">Production</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.production">Production</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Hardware Scanner I/O</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.experienced">Experienced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.experienced">Experienced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Mobile CI/CD</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.workflow">Workflow</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.workflow">Workflow</span>
             </li>
           </ul>
         </div>
@@ -688,57 +681,57 @@
           <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-center justify-between">
               <span>Node.js / Express</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.nodeExp">2+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.nodeExp">2+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>NestJS</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.experienced">Experienced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.experienced">Experienced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>PHP / Laravel / Lumen</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.phpExp">8+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.phpExp">8+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>WordPress Multisite</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.advanced">Advanced</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.advanced">Advanced</span>
             </li>
             <li class="flex items-center justify-between">
               <span>MySQL / PostgreSQL</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.phpExp">8+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.phpExp">8+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>RESTful APIs</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.architect">Architect</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.architect">Architect</span>
             </li>
           </ul>
         </div>
 
         <!-- Column 4: Quality & DevOps -->
         <div class="p-5 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 space-y-4">
-          <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-bold text-sm uppercase tracking-wide">
+          <div class="flex items-center gap-2 text-teal-700 dark:text-teal-400 font-bold text-sm uppercase tracking-wide">
             <i data-lucide="git-branch" class="w-4 h-4"></i>
             <span>Testing & Ops</span>
           </div>
           <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
             <li class="flex items-center justify-between">
               <span>Cypress (E2E)</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.active">Active</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.active">Active</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Unit Testing (Jest)</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.active">Active</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.active">Active</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Docker & Containers</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.active">Active</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.active">Active</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Git & GitHub Workflows</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.htmlExp">11+ yrs</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.htmlExp">11+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Agile & International DX</span>
-              <span class="text-xs font-mono text-slate-400" data-i18n="skills.global">Global</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.global">Global</span>
             </li>
           </ul>
         </div>
@@ -747,13 +740,13 @@
     </section>
 
     <!-- MENTORSHIP & TRAINING -->
-    <section id="mentorship" class="p-8 rounded-3xl bg-gradient-to-br from-brand-600/10 via-indigo-600/5 to-transparent border border-brand-500/20 space-y-6">
+    <section id="mentorship" aria-labelledby="mentorship-heading" class="p-8 rounded-3xl bg-gradient-to-br from-brand-600/10 via-indigo-600/5 to-transparent border border-brand-500/20 space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> <span data-i18n="mentor.pill">Giving Back</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-i18n="mentor.title">Training, Mentorship & Community</h2>
+          <h2 id="mentorship-heading" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white"><span data-i18n="mentor.title">Training, Mentorship & Community</span><a class="heading-anchor" href="#mentorship-heading" aria-label="Link to Training, Mentorship &amp; Community section" data-anchor="section">#</a></h2>
         </div>
         <div class="px-4 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 w-fit text-xs font-mono text-brand-600 dark:text-brand-400 font-semibold" data-i18n="mentor.badge">
           Refactory Associate Trainer (2020 — 2021)
@@ -789,13 +782,13 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="space-y-8">
+    <section id="contact" aria-labelledby="contact-heading" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-3">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
           <span data-i18n="contact.pill">Get in Touch</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="contact.title">Let's Build Something Great Together</h2>
+        <h2 id="contact-heading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"><span data-i18n="contact.title">Let's Build Something Great Together</span><a class="heading-anchor" href="#contact-heading" aria-label="Link to Let's Build Something Great Together section" data-anchor="section">#</a></h2>
         <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="contact.description">
           Open for engineering collaborations, frontend architecture consultations, and technical inquiries. Reach me by email or on GitHub.
         </p>
@@ -817,7 +810,7 @@
             </div>
             <div>
               <div class="font-bold text-slate-900 dark:text-white text-base" data-i18n="contact.emailTitle">Email</div>
-              <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1 mt-0.5">
+              <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 flex items-center justify-center gap-1 mt-0.5">
                 <i data-lucide="shield" class="w-3 h-3"></i>
                 <span data-i18n="contact.forwarded">Forwarded privately</span>
               </div>
@@ -826,10 +819,10 @@
           </div>
 
           <!-- Actions -->
-          <div class="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
-            <button type="button" id="btn-copy-email" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <div class="print-hide flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+            <button type="button" id="btn-copy-email" aria-describedby="contact-email-text" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
               <i data-lucide="copy" class="w-3 h-3"></i>
-              <span id="copy-email-label" data-i18n="contact.copy">Copy</span>
+              <span id="copy-email-label" data-i18n="contact.copy" aria-live="polite">Copy</span>
             </button>
             <a href="mailto:hello@husenef.my.id" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white transition-colors">
               <i data-lucide="send" class="w-3 h-3"></i>
@@ -856,7 +849,7 @@
           </div>
 
           <!-- Actions -->
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60">
+          <div class="print-hide pt-2 border-t border-slate-100 dark:border-slate-700/60">
             <a href="https://github.com/husenEF" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               <span data-i18n="contact.ctaGitHub">Open GitHub Profile</span>
@@ -885,10 +878,10 @@
         <span>&copy; <span id="current-year"></span> Husen Efendi. <span data-i18n="footer.tag">Crafted for GitHub Pages.</span></span>
       </div>
       <div class="flex items-center gap-5">
-        <a href="https://github.com/husenEF" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition-colors flex items-center gap-1">
+        <a href="https://github.com/husenEF" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub
         </a>
-        <a href="#hero" class="hover:text-brand-500 transition-colors flex items-center gap-1">
+        <a href="#hero" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1">
           <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> <span data-i18n="footer.backToTop">Back to top</span>
         </a>
       </div>

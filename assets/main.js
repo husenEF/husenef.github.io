@@ -32,8 +32,12 @@
   location.replace(target);
 })();
 
-// Initialize Lucide icons
-lucide.createIcons();
+// Initialize Lucide icons. They are decorative: every control that shows one
+// also has a text label, so keep them out of the accessibility tree.
+function renderIcons() {
+  lucide.createIcons({ attrs: { 'aria-hidden': 'true', focusable: 'false' } });
+}
+renderIcons();
 
 // Year in footer
 document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -45,18 +49,30 @@ const CONTACT_EMAIL = 'hello@husenef.my.id';
 
 const copyEmailBtn = document.getElementById('btn-copy-email');
 if (copyEmailBtn) {
+  // The label is an aria-live region, so "Copied!" is announced too.
+  const labelEl = document.getElementById('copy-email-label');
+  let resetTimer;
+
+  const showCopied = () => {
+    labelEl.textContent = t('contact.copied');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      labelEl.textContent = t('contact.copy');
+    }, 2000);
+  };
+
+  // No clipboard (old browser, insecure context) or permission refused:
+  // open the mail client instead so the button still does something.
+  const openMailClient = () => {
+    window.location.href = 'mailto:' + CONTACT_EMAIL;
+  };
+
   copyEmailBtn.addEventListener('click', () => {
-    const labelEl = document.getElementById('copy-email-label');
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
-      if (labelEl) {
-        const original = labelEl.textContent;
-        labelEl.textContent = currentLang === 'id' ? 'Tersalin!' : 'Copied!';
-        setTimeout(() => {
-          labelEl.textContent = original;
-        }, 2000);
-      }
-    });
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      openMailClient();
+      return;
+    }
+    navigator.clipboard.writeText(CONTACT_EMAIL).then(showCopied, openMailClient);
   });
 }
 
@@ -74,6 +90,17 @@ const translations = {
     "nav.contact": "Contact",
     "nav.printCV": "Print CV",
 
+    "a11y.skip": "Skip to content",
+    "a11y.navMain": "Main",
+    "a11y.navMobile": "Mobile",
+    "a11y.menu": "Menu",
+    "a11y.themeToLight": "Switch to light mode",
+    "a11y.themeToDark": "Switch to dark mode",
+    "a11y.langSwitch": "Switch to Bahasa Indonesia",
+    "a11y.anchorSection": "Link to {title} section",
+    "a11y.anchorItem": "Link to {title}",
+    "a11y.anchorRole": "Link to {title} at {context}",
+
     "hero.status": "Open to Software Engineering & Frontend Opportunities",
     "hero.greeting": "Hi, I'm",
     "hero.role": "Senior Software Engineer & Frontend Specialist",
@@ -81,7 +108,6 @@ const translations = {
     "hero.location": "Yogyakarta, Indonesia",
     "hero.viewProjects": "Explore Projects",
     "hero.github": "GitHub Profile",
-    "hero.printCV": "Print / Save CV",
     "hero.badgeYears": "11+ Years Dev",
 
     "metrics.years": "Years Experience",
@@ -151,6 +177,9 @@ const translations = {
     "projects.title": "Featured Projects & Systems",
     "projects.description": "Selected projects highlighting architectural leadership, custom implementations, and full-stack solutions.",
     "projects.filterAll": "All",
+    "projects.filterLabel": "Filter projects",
+    "projects.shownOne": "1 project shown",
+    "projects.shown": "{count} projects shown",
     "projects.viewRepo": "View Repo",
 
     "p1.badge": "Enterprise Platform",
@@ -219,6 +248,7 @@ const translations = {
     "contact.forwarded": "Forwarded privately",
     "contact.emailTitle": "Email",
     "contact.copy": "Copy",
+    "contact.copied": "Copied!",
     "contact.send": "Send",
     "contact.locationVal": "Yogyakarta, Indonesia",
     "contact.ctaGitHub": "Open GitHub Profile",
@@ -237,6 +267,17 @@ const translations = {
     "nav.contact": "Kontak",
     "nav.printCV": "Cetak CV",
 
+    "a11y.skip": "Langsung ke konten",
+    "a11y.navMain": "Utama",
+    "a11y.navMobile": "Seluler",
+    "a11y.menu": "Menu",
+    "a11y.themeToLight": "Beralih ke mode terang",
+    "a11y.themeToDark": "Beralih ke mode gelap",
+    "a11y.langSwitch": "Ganti bahasa ke English",
+    "a11y.anchorSection": "Tautan ke bagian {title}",
+    "a11y.anchorItem": "Tautan ke {title}",
+    "a11y.anchorRole": "Tautan ke {title} di {context}",
+
     "hero.status": "Terbuka untuk Peluang Software Engineering & Frontend",
     "hero.greeting": "Halo, Saya",
     "hero.role": "Senior Software Engineer & Spesialis Frontend",
@@ -244,7 +285,6 @@ const translations = {
     "hero.location": "Yogyakarta, Indonesia",
     "hero.viewProjects": "Lihat Proyek",
     "hero.github": "Profil GitHub",
-    "hero.printCV": "Cetak / Simpan CV",
     "hero.badgeYears": "11+ Thn Pengembang",
 
     "metrics.years": "Tahun Pengalaman",
@@ -314,6 +354,9 @@ const translations = {
     "projects.title": "Proyek & Sistem Unggulan",
     "projects.description": "Koleksi proyek terpilih yang menonjolkan kepemimpinan arsitektur, kustomisasi tingkat lanjut, dan solusi fullstack.",
     "projects.filterAll": "Semua",
+    "projects.filterLabel": "Saring proyek",
+    "projects.shownOne": "1 proyek ditampilkan",
+    "projects.shown": "{count} proyek ditampilkan",
     "projects.viewRepo": "Lihat Kode",
 
     "p1.badge": "Platform Enterprise",
@@ -382,6 +425,7 @@ const translations = {
     "contact.forwarded": "Diteruskan secara privat",
     "contact.emailTitle": "Email",
     "contact.copy": "Salin",
+    "contact.copied": "Tersalin!",
     "contact.send": "Kirim",
     "contact.locationVal": "Yogyakarta, Indonesia",
     "contact.ctaGitHub": "Buka Profil GitHub",
@@ -395,18 +439,46 @@ const translations = {
 // Current language state
 let currentLang = localStorage.getItem('lang') || 'en';
 
-function setLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem('lang', lang);
-  document.documentElement.lang = lang;
-
-  // Update button text
-  const langLabel = document.getElementById('lang-label');
-  if (langLabel) {
-    langLabel.textContent = lang === 'en' ? 'EN / ID' : 'ID / EN';
+// Look up a string in the current language; {name} placeholders are filled from vars.
+function t(key, vars) {
+  const dict = translations[currentLang] || translations.en;
+  let str = dict[key] !== undefined ? dict[key] : translations.en[key];
+  if (vars) {
+    str = str.replace(/\{(\w+)\}/g, (_, name) => (vars[name] !== undefined ? vars[name] : ''));
   }
+  return str;
+}
 
-  const dict = translations[lang] || translations.en;
+const htmlElement = document.documentElement;
+const themeToggleBtn = document.getElementById('theme-toggle');
+const langToggleBtn = document.getElementById('lang-toggle');
+
+// The theme button is named for what it will do, not for the current state.
+function updateThemeToggleLabel() {
+  const isDark = htmlElement.classList.contains('dark');
+  themeToggleBtn.setAttribute('aria-label', t(isDark ? 'a11y.themeToLight' : 'a11y.themeToDark'));
+}
+
+// "#" heading links: "Link to Work Experience section", "Link to Front End Developer at Sera Global", ...
+const ANCHOR_LABEL_KEYS = { section: 'a11y.anchorSection', item: 'a11y.anchorItem', role: 'a11y.anchorRole' };
+function updateHeadingAnchorLabels() {
+  document.querySelectorAll('.heading-anchor').forEach(anchor => {
+    const titleEl = anchor.parentElement.querySelector('[data-i18n]');
+    const key = ANCHOR_LABEL_KEYS[anchor.dataset.anchor];
+    if (!titleEl || !key) return;
+    anchor.setAttribute('aria-label', t(key, {
+      title: titleEl.textContent.trim(),
+      context: anchor.dataset.anchorContext || ''
+    }));
+  });
+}
+
+function setLanguage(lang) {
+  currentLang = translations[lang] ? lang : 'en';
+  localStorage.setItem('lang', currentLang);
+  htmlElement.lang = currentLang;
+
+  const dict = translations[currentLang];
 
   // Update plain text attributes
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -424,26 +496,34 @@ function setLanguage(lang) {
     }
   });
 
+  // Update aria-labels
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-label');
+    if (dict[key] !== undefined) {
+      el.setAttribute('aria-label', dict[key]);
+    }
+  });
+
+  // Language button: visible "EN / ID", spoken name starts with that text
+  // (so voice control still matches it) and then names the target language.
+  const visibleLabel = currentLang === 'en' ? 'EN / ID' : 'ID / EN';
+  document.getElementById('lang-label').textContent = visibleLabel;
+  langToggleBtn.setAttribute('aria-label', visibleLabel + ': ' + t('a11y.langSwitch'));
+
+  updateThemeToggleLabel();
+  updateHeadingAnchorLabels();
+
+  // A stale count in the old language would be read out again; clear it.
+  const projectsStatus = document.getElementById('projects-status');
+  if (projectsStatus) projectsStatus.textContent = '';
+
   // Re-trigger icon rendering
-  lucide.createIcons();
+  renderIcons();
 }
-
-// Toggle language on button click
-const langToggleBtn = document.getElementById('lang-toggle');
-langToggleBtn.addEventListener('click', () => {
-  const nextLang = currentLang === 'en' ? 'id' : 'en';
-  setLanguage(nextLang);
-});
-
-// Initialize language on page load
-setLanguage(currentLang);
 
 // ==========================================
 // DARK / LIGHT THEME TOGGLE
 // ==========================================
-const themeToggleBtn = document.getElementById('theme-toggle');
-const htmlElement = document.documentElement;
-
 const savedTheme = localStorage.getItem('theme');
 if (savedTheme === 'light') {
   htmlElement.classList.remove('dark');
@@ -459,7 +539,16 @@ themeToggleBtn.addEventListener('click', () => {
     htmlElement.classList.add('dark');
     localStorage.setItem('theme', 'dark');
   }
+  updateThemeToggleLabel();
 });
+
+// Toggle language on button click
+langToggleBtn.addEventListener('click', () => {
+  setLanguage(currentLang === 'en' ? 'id' : 'en');
+});
+
+// Initialize language on page load
+setLanguage(currentLang);
 
 // ==========================================
 // MOBILE MENU
@@ -467,14 +556,25 @@ themeToggleBtn.addEventListener('click', () => {
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
+function setMobileMenu(open) {
+  mobileMenu.classList.toggle('hidden', !open);
+  mobileMenuBtn.setAttribute('aria-expanded', String(open));
+}
+
 mobileMenuBtn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
+  setMobileMenu(mobileMenu.classList.contains('hidden'));
 });
 
 mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-  });
+  link.addEventListener('click', () => setMobileMenu(false));
+});
+
+// Escape closes the menu and puts focus back on the button that opened it.
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+    setMobileMenu(false);
+    mobileMenuBtn.focus();
+  }
 });
 
 // ==========================================
@@ -482,28 +582,46 @@ mobileMenu.querySelectorAll('a').forEach(link => {
 // ==========================================
 const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
+const projectsStatus = document.getElementById('projects-status');
+
+function applyFilter(btn) {
+  const filter = btn.getAttribute('data-filter');
+
+  filterButtons.forEach(b => {
+    b.classList.remove('active', 'bg-brand-600', 'text-white');
+    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('active', 'bg-brand-600', 'text-white');
+  btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+  btn.setAttribute('aria-pressed', 'true');
+
+  let shown = 0;
+  projectCards.forEach(card => {
+    const categories = card.getAttribute('data-category').split(' ');
+    const visible = filter === 'all' || categories.includes(filter);
+    card.classList.toggle('hidden', !visible);
+    if (visible) shown++;
+  });
+
+  // Polite live region: "4 projects shown"
+  projectsStatus.textContent = shown === 1 ? t('projects.shownOne') : t('projects.shown', { count: shown });
+}
 
 filterButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const filter = btn.getAttribute('data-filter');
-
-    filterButtons.forEach(b => {
-      b.classList.remove('active', 'bg-brand-600', 'text-white');
-      b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-    });
-    btn.classList.add('active', 'bg-brand-600', 'text-white');
-    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
-
-    projectCards.forEach(card => {
-      const category = card.getAttribute('data-category');
-      if (filter === 'all' || category.includes(filter)) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-  });
+  btn.addEventListener('click', () => applyFilter(btn));
 });
+
+// A link to a project that the current filter hides (e.g. #project-hotel-kiosk
+// while "Web" is selected) would go nowhere; show all projects and jump to it.
+function revealHashTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target || !target.closest('.project-card.hidden')) return;
+  applyFilter(document.querySelector('.filter-btn[data-filter="all"]'));
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealHashTarget);
 
 // ==========================================
 // PRINT BUTTONS
