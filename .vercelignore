@@ -1,0 +1,6 @@
+# Build inputs only; the site is the committed static files.
+node_modules
+src
+package.json
+package-lock.json
+tailwind.config.js
