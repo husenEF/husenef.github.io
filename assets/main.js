@@ -5,93 +5,16 @@ lucide.createIcons();
 document.getElementById('current-year').textContent = new Date().getFullYear();
 
 // ==========================================
-// ANTI-SCRAPING SECURE CONTACT DECODER
-// (Protects against web crawlers & spam scrapers)
+// CONTACT: COPY EMAIL
 // ==========================================
-const _secP = []; // reversed formatted
-const _secRawP = []; // reversed raw without +
-const _secE = []; // reversed email
+const CONTACT_EMAIL = 'hello@husenef.my.id';
 
-function getDecodedEmail() {
-  return _secE.slice().reverse().join('');
-}
-function getDecodedPhoneFormatted() {
-  return _secP.slice().reverse().join('');
-}
-function getDecodedPhoneRaw() {
-  return _secRawP.slice().reverse().join('');
-}
-
-let isEmailRevealed = false;
-let isPhoneRevealed = false;
-
-function revealContact(type) {
-  if (type === 'email') {
-    const fullEmail = getDecodedEmail();
-    isEmailRevealed = true;
-
-    // Update displays
-    const heroDisplay = document.getElementById('hero-email-display');
-    if (heroDisplay) heroDisplay.textContent = fullEmail;
-
-    const contactText = document.getElementById('contact-email-text');
-    if (contactText) {
-      contactText.textContent = fullEmail;
-      contactText.classList.add('text-brand-600', 'dark:text-brand-400', 'font-semibold');
-    }
-
-    // Toggle action buttons
-    const btnReveal = document.getElementById('btn-reveal-email');
-    if (btnReveal) btnReveal.classList.add('hidden');
-
-    const revealedActions = document.getElementById('email-revealed-actions');
-    if (revealedActions) revealedActions.classList.remove('hidden');
-
-    const linkSend = document.getElementById('link-send-email');
-    if (linkSend) linkSend.href = 'mailto:' + fullEmail;
-
-  } else if (type === 'phone') {
-    const formattedPhone = getDecodedPhoneFormatted();
-    const rawPhone = getDecodedPhoneRaw();
-    isPhoneRevealed = true;
-
-    // Update displays
-    const heroDisplay = document.getElementById('hero-phone-display');
-    if (heroDisplay) heroDisplay.textContent = formattedPhone;
-
-    const contactText = document.getElementById('contact-phone-text');
-    if (contactText) {
-      contactText.textContent = formattedPhone;
-      contactText.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-semibold');
-    }
-
-    // Toggle action buttons
-    const btnReveal = document.getElementById('btn-reveal-phone');
-    if (btnReveal) btnReveal.classList.add('hidden');
-
-    const revealedActions = document.getElementById('phone-revealed-actions');
-    if (revealedActions) revealedActions.classList.remove('hidden');
-
-    const linkWa = document.getElementById('link-open-wa');
-    if (linkWa) linkWa.href = 'https://wa.me/' + rawPhone;
-  }
-  lucide.createIcons();
-}
-
-function copyToClipboard(type) {
-  let textToCopy = '';
-  let labelEl = null;
-
-  if (type === 'email') {
-    textToCopy = getDecodedEmail();
-    labelEl = document.getElementById('copy-email-label');
-  } else if (type === 'phone') {
-    textToCopy = getDecodedPhoneFormatted();
-    labelEl = document.getElementById('copy-phone-label');
-  }
-
-  if (navigator.clipboard && textToCopy) {
-    navigator.clipboard.writeText(textToCopy).then(() => {
+const copyEmailBtn = document.getElementById('btn-copy-email');
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', () => {
+    const labelEl = document.getElementById('copy-email-label');
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
       if (labelEl) {
         const original = labelEl.textContent;
         labelEl.textContent = currentLang === 'id' ? 'Tersalin!' : 'Copied!';
@@ -100,7 +23,7 @@ function copyToClipboard(type) {
         }, 2000);
       }
     });
-  }
+  });
 }
 
 // ==========================================
@@ -122,7 +45,6 @@ const translations = {
     "hero.role": "Senior Software Engineer & Frontend Specialist",
     "hero.bio": "With 11+ years of experience crafting responsive web applications, mobile platforms, and robust backend integrations. Focused on modern JavaScript/TypeScript, React, Vue, React Native, and clean engineering architecture.",
     "hero.location": "Yogyakarta, Indonesia",
-    "hero.clickReveal": "Reveal",
     "hero.viewProjects": "Explore Projects",
     "hero.github": "GitHub Profile",
     "hero.printCV": "Print / Save CV",
@@ -256,18 +178,14 @@ const translations = {
     "mentor.c4Title": "Code Reviews & DX",
     "mentor.c4Desc": "Reviewed hundreds of pull requests to instill clean architecture and testing best practices.",
 
-    "contact.pill": "Protected Contact",
+    "contact.pill": "Get in Touch",
     "contact.title": "Let's Build Something Great Together",
-    "contact.description": "Open for engineering collaborations, frontend architecture consultations, and technical inquiries. Contact info is protected against spam scrapers and data harvesting bots.",
-    "contact.safetyBanner": "Contact details are shielded against automated data scrapers. Click any card to reveal and connect.",
-    "contact.emailTitle": "Direct Email",
-    "contact.antiSpam": "Anti-Spam Shield",
-    "contact.revealEmail": "Reveal Email",
-    "contact.antiHarvest": "Anti-Bot Shield",
-    "contact.revealPhone": "Reveal Number",
+    "contact.description": "Open for engineering collaborations, frontend architecture consultations, and technical inquiries. Reach me by email or on GitHub.",
+    "contact.safetyBanner": "No personal phone number or private inbox is published here. Email goes to a forwarding address.",
+    "contact.forwarded": "Forwarded privately",
+    "contact.emailTitle": "Email",
     "contact.copy": "Copy",
     "contact.send": "Send",
-    "contact.chat": "Chat",
     "contact.locationVal": "Yogyakarta, Indonesia",
     "contact.ctaGitHub": "Open GitHub Profile",
     "contact.ctaPrint": "Print / Save CV as PDF",
@@ -290,7 +208,6 @@ const translations = {
     "hero.role": "Senior Software Engineer & Spesialis Frontend",
     "hero.bio": "Dengan pengalaman lebih dari 11 tahun merancang aplikasi web responsif, platform mobile, dan integrasi backend yang andal. Berfokus pada JavaScript/TypeScript modern, React, Vue, React Native, dan arsitektur rekayasa perangkat lunak yang bersih.",
     "hero.location": "Yogyakarta, Indonesia",
-    "hero.clickReveal": "Tampilkan",
     "hero.viewProjects": "Lihat Proyek",
     "hero.github": "Profil GitHub",
     "hero.printCV": "Cetak / Simpan CV",
@@ -424,18 +341,14 @@ const translations = {
     "mentor.c4Title": "Code Review & DX",
     "mentor.c4Desc": "Meninjau ratusan pull request untuk menanamkan praktik kode bersih, modular, dan berstandar industri.",
 
-    "contact.pill": "Kontak Terlindungi",
+    "contact.pill": "Hubungi Saya",
     "contact.title": "Mari Berkolaborasi & Membangun Solusi Hebat",
-    "contact.description": "Terbuka untuk kolaborasi rekayasa perangkat lunak, konsultasi arsitektur frontend, dan peluang kerja sama profesional. Informasi kontak dilindungi dari bot pencuri data.",
-    "contact.safetyBanner": "Kontak dilindungi dari bot spam & web crawler. Klik kartu di bawah untuk menampilkan dan terhubung.",
-    "contact.emailTitle": "Email Langsung",
-    "contact.antiSpam": "Perisai Anti-Spam",
-    "contact.revealEmail": "Tampilkan Email",
-    "contact.antiHarvest": "Perisai Anti-Bot",
-    "contact.revealPhone": "Tampilkan Nomor",
+    "contact.description": "Terbuka untuk kolaborasi rekayasa perangkat lunak, konsultasi arsitektur frontend, dan peluang kerja sama profesional. Hubungi saya lewat email atau GitHub.",
+    "contact.safetyBanner": "Nomor telepon dan email pribadi tidak dipublikasikan di sini. Email dikirim ke alamat penerusan.",
+    "contact.forwarded": "Diteruskan secara privat",
+    "contact.emailTitle": "Email",
     "contact.copy": "Salin",
     "contact.send": "Kirim",
-    "contact.chat": "Chat",
     "contact.locationVal": "Yogyakarta, Indonesia",
     "contact.ctaGitHub": "Buka Profil GitHub",
     "contact.ctaPrint": "Cetak / Simpan CV (PDF)",

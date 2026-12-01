@@ -12,8 +12,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Husen Efendi | Senior Software Engineer" />
   <meta property="og:description" content="Senior Software Engineer with 11+ years of experience building modern web & mobile applications." />
-  <meta property="og:url" content="https://husenef.github.io/" />
-  <meta property="og:image" content="https://husenef.github.io/assets/avatar.jpg" />
+  <meta property="og:url" content="https://www.husenef.my.id/" />
+  <meta property="og:image" content="https://www.husenef.my.id/assets/avatar.jpg" />
+  <link rel="canonical" href="https://www.husenef.my.id/" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="assets/avatar.jpg" />
@@ -124,26 +125,18 @@
           With 11+ years of experience crafting responsive web applications, mobile platforms, and robust backend integrations. Focused on modern JavaScript/TypeScript, React, Vue, React Native, and clean engineering architecture.
         </p>
 
-        <!-- Location & Protected Contact Chips -->
+        <!-- Location & Contact Chips -->
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 font-mono">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-500"></i>
             <span data-i18n="hero.location">Yogyakarta, Indonesia</span>
           </span>
 
-          <!-- Masked Email Chip (Protected) -->
-          <button onclick="revealContact('email')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-brand-500/50 shadow-sm transition-all hover:scale-105 group" title="Protected against spam harvesters. Click to reveal.">
+          <!-- Email Chip (forwarding address; no personal inbox or phone on the page) -->
+          <a href="mailto:hello@husenef.my.id" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-brand-500/50 shadow-sm transition-all hover:scale-105">
             <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-500"></i>
-            <span id="hero-email-display">REDACTED_EMAIL</span>
-            <span class="text-[10px] text-brand-600 dark:text-brand-400 font-sans font-semibold underline ml-0.5 group-hover:text-brand-500" data-i18n="hero.clickReveal">Reveal</span>
-          </button>
-
-          <!-- Masked WhatsApp Chip (Protected) -->
-          <button onclick="revealContact('phone')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-500/50 shadow-sm transition-all hover:scale-105 group" title="Protected against scrapers. Click to reveal.">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-500"></i>
-            <span id="hero-phone-display">REDACTED_PHONE</span>
-            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-sans font-semibold underline ml-0.5 group-hover:text-emerald-500" data-i18n="hero.clickReveal">Reveal</span>
-          </button>
+            <span>hello@husenef.my.id</span>
+          </a>
         </div>
 
         <!-- Hero Actions -->
@@ -795,105 +788,58 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION (PROTECTED AGAINST SPAM & ABUSE DATA HARVESTING) -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-3">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
-          <span data-i18n="contact.pill">Protected Contact</span>
+          <span data-i18n="contact.pill">Get in Touch</span>
         </div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="contact.title">Let's Build Something Great Together</h2>
         <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="contact.description">
-          Open for engineering collaborations, frontend architecture consultations, and technical inquiries. Contact info is protected against spam scrapers and data harvesting bots.
+          Open for engineering collaborations, frontend architecture consultations, and technical inquiries. Reach me by email or on GitHub.
         </p>
       </div>
 
-      <!-- Anti-Abuse Notification Strip -->
+      <!-- Privacy Notification Strip -->
       <div class="max-w-2xl mx-auto px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs flex items-center justify-center gap-2 text-center">
         <i data-lucide="lock" class="w-3.5 h-3.5 flex-shrink-0"></i>
-        <span data-i18n="contact.safetyBanner">Contact details are shielded against automated data scrapers. Click any card to reveal and connect.</span>
+        <span data-i18n="contact.safetyBanner">No personal phone number or private inbox is published here. Email goes to a forwarding address.</span>
       </div>
 
-      <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-        <!-- Card 1: Protected Email Card -->
+        <!-- Card 1: Email Card (forwarding address) -->
         <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 text-center space-y-4 transition-all shadow-sm flex flex-col justify-between" id="card-email">
           <div class="space-y-3">
             <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto shadow-sm">
               <i data-lucide="mail" class="w-6 h-6"></i>
             </div>
             <div>
-              <div class="font-bold text-slate-900 dark:text-white text-base" data-i18n="contact.emailTitle">Direct Email</div>
+              <div class="font-bold text-slate-900 dark:text-white text-base" data-i18n="contact.emailTitle">Email</div>
               <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1 mt-0.5">
                 <i data-lucide="shield" class="w-3 h-3"></i>
-                <span data-i18n="contact.antiSpam">Anti-Spam Shield</span>
+                <span data-i18n="contact.forwarded">Forwarded privately</span>
               </div>
             </div>
-            <!-- Dynamic Obfuscated Value -->
-            <div class="p-2.5 rounded-lg bg-slate-100/80 dark:bg-slate-900/60 font-mono text-xs text-slate-700 dark:text-slate-300 select-all break-all" id="contact-email-text">
-              REDACTED_EMAIL
-            </div>
+            <div class="p-2.5 rounded-lg bg-slate-100/80 dark:bg-slate-900/60 font-mono text-xs text-brand-600 dark:text-brand-400 font-semibold select-all break-all" id="contact-email-text">hello@husenef.my.id</div>
           </div>
 
           <!-- Actions -->
-          <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700/60" id="email-action-container">
-            <button onclick="revealContact('email')" id="btn-reveal-email" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white transition-all shadow-sm">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span data-i18n="contact.revealEmail">Reveal Email</span>
+          <div class="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+            <button type="button" id="btn-copy-email" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span id="copy-email-label" data-i18n="contact.copy">Copy</span>
             </button>
-            <div id="email-revealed-actions" class="hidden flex gap-2">
-              <button onclick="copyToClipboard('email')" id="btn-copy-email" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-                <i data-lucide="copy" class="w-3 h-3"></i>
-                <span id="copy-email-label" data-i18n="contact.copy">Copy</span>
-              </button>
-              <a href="#" id="link-send-email" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white transition-colors">
-                <i data-lucide="send" class="w-3 h-3"></i>
-                <span data-i18n="contact.send">Send</span>
-              </a>
-            </div>
+            <a href="mailto:hello@husenef.my.id" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white transition-colors">
+              <i data-lucide="send" class="w-3 h-3"></i>
+              <span data-i18n="contact.send">Send</span>
+            </a>
           </div>
         </div>
 
-        <!-- Card 2: Protected WhatsApp / Phone Card -->
-        <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-emerald-500/40 text-center space-y-4 transition-all shadow-sm flex flex-col justify-between" id="card-phone">
-          <div class="space-y-3">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
-              <i data-lucide="message-circle" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="font-bold text-slate-900 dark:text-white text-base">WhatsApp / Phone</div>
-              <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1 mt-0.5">
-                <i data-lucide="shield" class="w-3 h-3"></i>
-                <span data-i18n="contact.antiHarvest">Anti-Bot Shield</span>
-              </div>
-            </div>
-            <!-- Dynamic Obfuscated Value -->
-            <div class="p-2.5 rounded-lg bg-slate-100/80 dark:bg-slate-900/60 font-mono text-xs text-slate-700 dark:text-slate-300 select-all" id="contact-phone-text">
-              REDACTED_PHONE
-            </div>
-          </div>
-
-          <!-- Actions -->
-          <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700/60" id="phone-action-container">
-            <button onclick="revealContact('phone')" id="btn-reveal-phone" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-sm">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span data-i18n="contact.revealPhone">Reveal Number</span>
-            </button>
-            <div id="phone-revealed-actions" class="hidden flex gap-2">
-              <button onclick="copyToClipboard('phone')" id="btn-copy-phone" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-                <i data-lucide="copy" class="w-3 h-3"></i>
-                <span id="copy-phone-label" data-i18n="contact.copy">Copy</span>
-              </button>
-              <a href="#" id="link-open-wa" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
-                <i data-lucide="message-square" class="w-3 h-3"></i>
-                <span data-i18n="contact.chat">Chat</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: GitHub & Location Card -->
-        <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/40 text-center space-y-4 transition-all shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+        <!-- Card 2: GitHub & Location Card -->
+        <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/40 text-center space-y-4 transition-all shadow-sm flex flex-col justify-between">
           <div class="space-y-3">
             <div class="w-12 h-12 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 flex items-center justify-center mx-auto shadow-sm">
               <i data-lucide="github" class="w-6 h-6"></i>
