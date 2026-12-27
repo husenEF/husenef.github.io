@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Husen Efendi | Senior Software Engineer</title>
-  <meta name="description" content="Personal website & portfolio of Husen Efendi - Senior Software Engineer with 11+ years of experience in React, Vue, React Native, Node.js, and modern web development." />
-  <meta name="keywords" content="Husen Efendi, Software Engineer, Frontend Developer, React, React Native, Vue, TypeScript, Node.js, Laravel, Yogyakarta" />
+  <meta name="description" content="Personal website & portfolio of Husen Efendi - Senior Software Engineer with 11+ years of experience. Works with React, Next.js, Vue, React Native, Node.js, and GraphQL." />
+  <meta name="keywords" content="Husen Efendi, Software Engineer, Frontend Developer, React, Next.js, React Native, Vue, TypeScript, Node.js, GraphQL, Laravel, Yogyakarta" />
   <meta name="author" content="Husen Efendi" />
 
   <!-- Open Graph / Meta -->
@@ -305,14 +305,35 @@
               </span>
             </div>
             <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside" data-i18n-html="exp.item2Bullets">
-              <li>Built large-scale web applications using React.js and modern component architecture.</li>
+              <li>Built large-scale web applications using React.js and modern component architecture; also used Next.js.</li>
               <li>Engineered clean, responsive UI layouts utilizing Material UI and Tailwind CSS.</li>
-              <li>Collaborated daily in active voice standups and agile sprints directly with Australian clients.</li>
+              <li>Joined daily stand-ups in English with the Australian team and worked in agile sprints directly with Australian clients.</li>
               <li>Built internal mobile applications using React Native and Expo ecosystem.</li>
               <li>Built and integrated backend services using NestJS and REST endpoints.</li>
             </ul>
+            <!-- Client project: Console -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Console</h4>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-800 dark:text-amber-400 font-medium" data-i18n="projects.typeClient">Client work</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                <span data-i18n="exp.consoleAbout">Property management software in Australia</span>:
+                <a href="https://console.com.au" target="_blank" rel="noopener noreferrer" class="print-text-only text-brand-600 dark:text-brand-400 underline underline-offset-2">console.com.au</a>
+              </p>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside" data-i18n-html="exp.consoleBullets">
+                <li>Built React micro frontends: each menu is its own source app, delivered as a package, with shared components.</li>
+                <li>Wrote code for the GraphQL BFF (backend for frontend) that connects the pages to separate backend endpoints.</li>
+                <li>Moved business logic out of JSX/TSX view files, similar to MVVM.</li>
+                <li>Built reusable components with their own unit and e2e tests.</li>
+                <li>Upgraded unit and e2e tests to the latest React version.</li>
+              </ul>
+            </div>
             <div class="flex flex-wrap gap-1.5 pt-2">
               <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React.js</span>
+              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Next.js</span>
+              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Micro frontends</span>
+              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">GraphQL BFF</span>
               <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React Native / Expo</span>
               <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Material UI</span>
               <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Tailwind CSS</span>
@@ -451,146 +472,276 @@
 
       <p id="projects-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+      <div class="space-y-4">
+        <h3 id="projects-recent" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="projects.recent">Recent projects</span><a class="heading-anchor" href="#projects-recent" aria-label="Link to Recent projects section" data-anchor="section">#</a></h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-4 sm:gap-6">
 
-        <!-- Project 1: MLM Web Application -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-purple-500/10 text-purple-600 dark:text-purple-400 font-medium" data-i18n="p1.badge">Enterprise Platform</span>
-              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p1.role">Project Lead</span>
+          <!-- IoT Virtual Lab -->
+          <div class="project-card md:col-span-2 print:col-span-2 p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web mobile fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="projects.typeLab">Personal lab</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="iot.note">No login needed</span>
+              </div>
+              <h4 id="project-iot-virtual-lab" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="iot.title">IoT Virtual Lab</span><a class="heading-anchor" href="#project-iot-virtual-lab" aria-label="Link to IoT Virtual Lab" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="iot.desc">
+                Drag-and-drop visual editor for IoT projects: drag electronic parts into a 3D workspace, wire them, write code and run a simulation. Includes undo/redo, snapping, and live validation with one-click fixes.
+              </p>
             </div>
-            <h3 id="project-mlm-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p1.title">WordPress Multisite MLM Platform</span><a class="heading-anchor" href="#project-mlm-platform" aria-label="Link to WordPress Multisite MLM Platform" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p1.desc">
-              Architected and led the development of a multi-tenant WordPress Multisite network enabling dynamic creation of subdomains with individual user themes for recruitment and sales. Built a custom plugin utilizing the WooCommerce REST API to centralize catalog items, transactions, and downline stockist orders on the main hub.
-            </p>
-          </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">WordPress Multisite</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">WooCommerce REST API</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Custom Plugins</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">PHP</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Vehicle Service Management -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium" data-i18n="p2.badge">Fleet Management</span>
-              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p2.role">From Scratch</span>
-            </div>
-            <h3 id="project-bus-fleet" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p2.title">Bus Fleet & Vehicle Service System</span><a class="heading-anchor" href="#project-bus-fleet" aria-label="Link to Bus Fleet & Vehicle Service System" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p2.desc">
-              Designed and built from scratch an enterprise management system to record and track all repair, maintenance, and diagnostics performed on buses. Implemented an independently deployable decoupled architecture with a Lumen (Laravel micro-framework) REST API backend and a responsive Vue.js frontend, ensuring seamless expansion for mobile field workers.
-            </p>
-          </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Vue.js</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Lumen / Laravel</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Decoupled REST API</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Fleet Operations</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Social App & Community Platform -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="p3.badge">Social & Community</span>
-              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p3.role">Full Testing Suite</span>
-            </div>
-            <h3 id="project-social-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p3.title">Business Community & Social Platform</span><a class="heading-anchor" href="#project-social-platform" aria-label="Link to Business Community & Social Platform" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p3.desc">
-              Developed an interactive social platform tailored for business networks featuring timelines, group-based feeds, courses, and blogs. Built with React.js frontend integrated with the Amity Social Engine, Hapi.js backend services, and Strapi CMS. Containerized with Docker and tested with Cypress E2E test suites across all key pages.
-            </p>
-          </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React.js</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Amity Engine</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Hapi.js</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Strapi</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Cypress E2E</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Docker</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: React Native Hotel Self-Check-in & HR App -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="mobile">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-400 font-medium" data-i18n="p4.badge">Mobile & Hardware Kiosk</span>
-              <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p4.role">Google Play Store</span>
-            </div>
-            <h3 id="project-hotel-kiosk" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p4.title">Hotel Self-Check-In Kiosk & HR Mobile Suite</span><a class="heading-anchor" href="#project-hotel-kiosk" aria-label="Link to Hotel Self-Check-In Kiosk & HR Mobile Suite" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p4.desc">
-              Built contactless self-check-in mobile hardware for hotels, integrating selfie camera capture and physical ID card scanner devices. In addition, developed and shipped an internal enterprise HR mobile app released on Google Play Store featuring check-in/out, GPS/photo verification, payroll summaries, and leave management.
-            </p>
-          </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React Native</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Android Kiosk</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Hardware Scanner I/O</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Play Store Deploy</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: Mini Invoice Generator -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-medium" data-i18n="p5.badge">Open Source Utility</span>
-              <a href="https://github.com/husenEF/mini-invoice" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
-                <span data-i18n="projects.viewRepo">View Repo</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Next.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Zustand</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">NestJS</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Turborepo</span>
+              </div>
+              <a href="https://iot.husenef.my.id" target="_blank" rel="noopener noreferrer" class="project-link inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 transition-colors">
+                <span><span data-i18n="projects.openSite">Open live site</span><span class="sr-only">: IoT Virtual Lab</span></span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
               </a>
             </div>
-            <h3 id="project-mini-invoice" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p5.title">Mini Invoice App</span><a class="heading-anchor" href="#project-mini-invoice" aria-label="Link to Mini Invoice App" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p5.desc">
-              Lightweight, fast invoice generation and tracking tool crafted for freelancers and small teams. Generates clean client invoices with automated calculations and downloadable print-ready formats.
-            </p>
           </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">JavaScript</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">PDF Generator</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Project 6: ClaudeUsageBar -->
-        <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-violet-500/10 text-violet-600 dark:text-violet-400 font-medium" data-i18n="p6.badge">macOS Tool</span>
-              <a href="https://github.com/husenEF/ClaudeUsageBar" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
-                <span data-i18n="projects.viewRepo">View Repo</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
+          <!-- Pijar Space -->
+          <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="projects.typeLab">Personal lab</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="pijar.note">Demo accounts</span>
+              </div>
+              <h4 id="project-pijar-space" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="pijar.title">Pijar Space</span><a class="heading-anchor" href="#project-pijar-space" aria-label="Link to Pijar Space" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pijar.desc">
+                Training management for many organisations, in English and Indonesian: registration, document review, conditional entry rules (AND/OR), attendance, results, certificates, and spreadsheet import with preview.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Hono</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Drizzle</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">PostgreSQL</span>
+              </div>
+              <a href="https://pijar-staging.husenef.workers.dev/login?demo" target="_blank" rel="noopener noreferrer" class="project-link inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 transition-colors">
+                <span><span data-i18n="projects.openDemo">Open live demo</span><span class="sr-only">: Pijar Space</span></span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
               </a>
             </div>
-            <h3 id="project-claude-usage-bar" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p6.title">ClaudeUsageBar for macOS</span><a class="heading-anchor" href="#project-claude-usage-bar" aria-label="Link to ClaudeUsageBar for macOS" data-anchor="item">#</a></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p6.desc">
-              A native macOS menu bar application to monitor AI prompt limits and usage quotas in real-time, designed for developer productivity and seamless workflow visibility.
-            </p>
           </div>
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">macOS App</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">API Integration</span>
-              <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Dev Productivity</span>
+
+          <!-- Sharing Beans (Patungan Kopi) -->
+          <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="projects.typeLab">Personal lab</span>
+              </div>
+              <h4 id="project-sharing-beans" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="beans.title">Sharing Beans (Patungan Kopi)</span><a class="heading-anchor" href="#project-sharing-beans" aria-label="Link to Sharing Beans (Patungan Kopi)" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="beans.desc">
+                Group coffee buying for Jogja: one kilo of beans is split into ten 100 g slots. Pick your slots, pay once all ten are filled, and collect the coffee in Yogyakarta.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Cloudflare Pages</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Cloudflare D1</span>
+              </div>
+              <a href="https://sharingbeans.husenef.my.id" target="_blank" rel="noopener noreferrer" class="project-link inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 transition-colors">
+                <span><span data-i18n="projects.openSite">Open live site</span><span class="sr-only">: Sharing Beans (Patungan Kopi)</span></span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
             </div>
           </div>
-        </div>
 
+          <!-- Family Tree (Silsilah) -->
+          <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="projects.typeLab">Personal lab</span>
+              </div>
+              <h4 id="project-family-tree" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="silsilah.title">Family Tree (Silsilah)</span><a class="heading-anchor" href="#project-family-tree" aria-label="Link to Family Tree (Silsilah)" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="silsilah.desc">
+                Mobile-first family records, server-rendered with Next.js: interactive family chart, spreadsheet import and export, and safe simultaneous edits.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Next.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">SSR</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Mobile-first</span>
+              </div>
+              <a href="https://silsilah.husenef.my.id" target="_blank" rel="noopener noreferrer" class="project-link inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 transition-colors">
+                <span><span data-i18n="projects.openSite">Open live site</span><span class="sr-only">: Family Tree (Silsilah)</span></span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Reveliio -->
+          <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-400 font-medium" data-i18n="projects.typeTeam">Team project</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="reveliio.note">Sep — Dec 2025</span>
+              </div>
+              <h4 id="project-reveliio" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="reveliio.title">Reveliio</span><a class="heading-anchor" href="#project-reveliio" aria-label="Link to Reveliio" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="reveliio.desc">
+                Analytics assistant with sidebar navigation, chat folders, pinned messages, and feedback.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Next.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">TypeScript</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Zustand</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 id="projects-earlier" class="text-lg font-bold text-slate-900 dark:text-white"><span data-i18n="projects.earlier">Earlier projects</span><a class="heading-anchor" href="#projects-earlier" aria-label="Link to Earlier projects section" data-anchor="section">#</a></h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Project 1: MLM Web Application -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-purple-500/10 text-purple-600 dark:text-purple-400 font-medium" data-i18n="p1.badge">Enterprise Platform</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p1.role">Project Lead</span>
+              </div>
+              <h4 id="project-mlm-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p1.title">WordPress Multisite MLM Platform</span><a class="heading-anchor" href="#project-mlm-platform" aria-label="Link to WordPress Multisite MLM Platform" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p1.desc">
+                Architected and led the development of a multi-tenant WordPress Multisite network enabling dynamic creation of subdomains with individual user themes for recruitment and sales. Built a custom plugin utilizing the WooCommerce REST API to centralize catalog items, transactions, and downline stockist orders on the main hub.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">WordPress Multisite</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">WooCommerce REST API</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Custom Plugins</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">PHP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Vehicle Service Management -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium" data-i18n="p2.badge">Fleet Management</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p2.role">From Scratch</span>
+              </div>
+              <h4 id="project-bus-fleet" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p2.title">Bus Fleet & Vehicle Service System</span><a class="heading-anchor" href="#project-bus-fleet" aria-label="Link to Bus Fleet & Vehicle Service System" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p2.desc">
+                Designed and built from scratch an enterprise management system to record and track all repair, maintenance, and diagnostics performed on buses. Implemented an independently deployable decoupled architecture with a Lumen (Laravel micro-framework) REST API backend and a responsive Vue.js frontend, ensuring seamless expansion for mobile field workers.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Vue.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Lumen / Laravel</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Decoupled REST API</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Fleet Operations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Social App & Community Platform -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium" data-i18n="p3.badge">Social & Community</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p3.role">Full Testing Suite</span>
+              </div>
+              <h4 id="project-social-platform" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p3.title">Business Community & Social Platform</span><a class="heading-anchor" href="#project-social-platform" aria-label="Link to Business Community & Social Platform" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p3.desc">
+                Developed an interactive social platform tailored for business networks featuring timelines, group-based feeds, courses, and blogs. Built with React.js frontend integrated with the Amity Social Engine, Hapi.js backend services, and Strapi CMS. Containerized with Docker and tested with Cypress E2E test suites across all key pages.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Amity Engine</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Hapi.js</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Strapi</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Cypress E2E</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Docker</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: React Native Hotel Self-Check-in & HR App -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="mobile">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-400 font-medium" data-i18n="p4.badge">Mobile & Hardware Kiosk</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="p4.role">Google Play Store</span>
+              </div>
+              <h4 id="project-hotel-kiosk" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p4.title">Hotel Self-Check-In Kiosk & HR Mobile Suite</span><a class="heading-anchor" href="#project-hotel-kiosk" aria-label="Link to Hotel Self-Check-In Kiosk & HR Mobile Suite" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p4.desc">
+                Built contactless self-check-in mobile hardware for hotels, integrating selfie camera capture and physical ID card scanner devices. In addition, developed and shipped an internal enterprise HR mobile app released on Google Play Store featuring check-in/out, GPS/photo verification, payroll summaries, and leave management.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React Native</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Android Kiosk</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Hardware Scanner I/O</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Play Store Deploy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Mini Invoice Generator -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-medium" data-i18n="p5.badge">Open Source Utility</span>
+                <a href="https://github.com/husenEF/mini-invoice" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                  <span data-i18n="projects.viewRepo">View Repo</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+              <h4 id="project-mini-invoice" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p5.title">Mini Invoice App</span><a class="heading-anchor" href="#project-mini-invoice" aria-label="Link to Mini Invoice App" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p5.desc">
+                Lightweight, fast invoice generation and tracking tool crafted for freelancers and small teams. Generates clean client invoices with automated calculations and downloadable print-ready formats.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">JavaScript</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">React</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">PDF Generator</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: ClaudeUsageBar -->
+          <div class="project-card p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-violet-500/10 text-violet-600 dark:text-violet-400 font-medium" data-i18n="p6.badge">macOS Tool</span>
+                <a href="https://github.com/husenEF/ClaudeUsageBar" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                  <span data-i18n="projects.viewRepo">View Repo</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+              <h4 id="project-claude-usage-bar" class="text-xl font-bold text-slate-900 dark:text-white"><span data-i18n="p6.title">ClaudeUsageBar for macOS</span><a class="heading-anchor" href="#project-claude-usage-bar" aria-label="Link to ClaudeUsageBar for macOS" data-anchor="item">#</a></h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="p6.desc">
+                A native macOS menu bar application to monitor AI prompt limits and usage quotas in real-time, designed for developer productivity and seamless workflow visibility.
+              </p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">macOS App</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">API Integration</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Dev Productivity</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -620,12 +771,24 @@
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.reactExp">5+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
+              <span>Next.js</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400">App Router, SSR</span>
+            </li>
+            <li class="flex items-center justify-between">
               <span>Vue.js / Composition</span>
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.vueExp">5+ yrs</span>
             </li>
             <li class="flex items-center justify-between">
               <span>TypeScript / ES6+</span>
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.tsExp">8+ yrs</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span>Micro frontends</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400">React</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span>Zustand</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400">State</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Tailwind CSS</span>
@@ -688,6 +851,10 @@
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.experienced">Experienced</span>
             </li>
             <li class="flex items-center justify-between">
+              <span>GraphQL</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400">BFF</span>
+            </li>
+            <li class="flex items-center justify-between">
               <span>PHP / Laravel / Lumen</span>
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.phpExp">8+ yrs</span>
             </li>
@@ -716,6 +883,10 @@
             <li class="flex items-center justify-between">
               <span>Cypress (E2E)</span>
               <span class="text-xs font-mono text-slate-600 dark:text-slate-400" data-i18n="skills.active">Active</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span>Playwright</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-slate-400">E2E</span>
             </li>
             <li class="flex items-center justify-between">
               <span>Unit Testing (Jest)</span>

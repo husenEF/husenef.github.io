@@ -139,11 +139,19 @@ const translations = {
     "exp.item2Role": "Front End Developer",
     "exp.item2Date": "Aug 2021 — Oct 2025",
     "exp.item2Bullets": `
-      <li>Built large-scale web applications using React.js and modern component architecture.</li>
+      <li>Built large-scale web applications using React.js and modern component architecture; also used Next.js.</li>
       <li>Engineered clean, responsive UI layouts utilizing Material UI and Tailwind CSS.</li>
-      <li>Collaborated daily in active voice standups and agile sprints directly with Australian clients.</li>
+      <li>Joined daily stand-ups in English with the Australian team and worked in agile sprints directly with Australian clients.</li>
       <li>Built internal mobile applications using React Native and Expo ecosystem.</li>
       <li>Built and integrated backend services using NestJS and REST endpoints.</li>
+    `,
+    "exp.consoleAbout": "Property management software in Australia",
+    "exp.consoleBullets": `
+      <li>Built React micro frontends: each menu is its own source app, delivered as a package, with shared components.</li>
+      <li>Wrote code for the GraphQL BFF (backend for frontend) that connects the pages to separate backend endpoints.</li>
+      <li>Moved business logic out of JSX/TSX view files, similar to MVVM.</li>
+      <li>Built reusable components with their own unit and e2e tests.</li>
+      <li>Upgraded unit and e2e tests to the latest React version.</li>
     `,
     "exp.item3Role": "Associate Trainer",
     "exp.item3Date": "Jul 2020 — Jul 2021",
@@ -181,6 +189,27 @@ const translations = {
     "projects.shownOne": "1 project shown",
     "projects.shown": "{count} projects shown",
     "projects.viewRepo": "View Repo",
+
+    "projects.recent": "Recent projects",
+    "projects.earlier": "Earlier projects",
+    "projects.openSite": "Open live site",
+    "projects.openDemo": "Open live demo",
+    "projects.typeLab": "Personal lab",
+    "projects.typeTeam": "Team project",
+    "projects.typeClient": "Client work",
+    "iot.title": "IoT Virtual Lab",
+    "iot.note": "No login needed",
+    "iot.desc": "Drag-and-drop visual editor for IoT projects: drag electronic parts into a 3D workspace, wire them, write code and run a simulation. Includes undo/redo, snapping, and live validation with one-click fixes.",
+    "pijar.title": "Pijar Space",
+    "pijar.note": "Demo accounts",
+    "pijar.desc": "Training management for many organisations, in English and Indonesian: registration, document review, conditional entry rules (AND/OR), attendance, results, certificates, and spreadsheet import with preview.",
+    "beans.title": "Sharing Beans (Patungan Kopi)",
+    "beans.desc": "Group coffee buying for Jogja: one kilo of beans is split into ten 100 g slots. Pick your slots, pay once all ten are filled, and collect the coffee in Yogyakarta.",
+    "silsilah.title": "Family Tree (Silsilah)",
+    "silsilah.desc": "Mobile-first family records, server-rendered with Next.js: interactive family chart, spreadsheet import and export, and safe simultaneous edits.",
+    "reveliio.title": "Reveliio",
+    "reveliio.note": "Sep — Dec 2025",
+    "reveliio.desc": "Analytics assistant with sidebar navigation, chat folders, pinned messages, and feedback.",
 
     "p1.badge": "Enterprise Platform",
     "p1.role": "Project Lead",
@@ -315,11 +344,19 @@ const translations = {
     "exp.item2Role": "Front End Developer",
     "exp.item2Date": "Ags 2021 — Okt 2025",
     "exp.item2Bullets": `
-      <li>Membangun aplikasi web skala besar menggunakan React.js dan arsitektur komponen modern.</li>
+      <li>Membangun aplikasi web skala besar menggunakan React.js dan arsitektur komponen modern; juga menggunakan Next.js.</li>
       <li>Merancang antarmuka pengguna yang bersih dan responsif menggunakan Material UI dan Tailwind CSS.</li>
-      <li>Kolaborasi harian dalam standup suara aktif dan sprint berkala langsung bersama klien asal Australia.</li>
+      <li>Mengikuti stand-up harian dalam bahasa Inggris bersama tim Australia dan bekerja dalam sprint agile langsung dengan klien asal Australia.</li>
       <li>Membangun aplikasi mobile internal perusahaan dengan React Native dan ekosistem Expo.</li>
       <li>Membangun dan mengintegrasikan layanan backend menggunakan NestJS dan REST endpoints.</li>
+    `,
+    "exp.consoleAbout": "Perangkat lunak manajemen properti di Australia",
+    "exp.consoleBullets": `
+      <li>Membangun micro frontend React: setiap menu adalah aplikasi dengan kode sumber sendiri, dikirim sebagai package, dengan komponen bersama.</li>
+      <li>Menulis kode untuk BFF (backend for frontend) GraphQL yang menghubungkan halaman ke endpoint backend yang terpisah.</li>
+      <li>Memindahkan logika bisnis keluar dari file tampilan JSX/TSX, mirip pola MVVM.</li>
+      <li>Membangun komponen yang dapat dipakai ulang, masing-masing dengan unit test dan e2e test.</li>
+      <li>Memperbarui unit test dan e2e test ke versi React terbaru.</li>
     `,
     "exp.item3Role": "Associate Trainer",
     "exp.item3Date": "Jul 2020 — Jul 2021",
@@ -357,6 +394,27 @@ const translations = {
     "projects.shownOne": "1 proyek ditampilkan",
     "projects.shown": "{count} proyek ditampilkan",
     "projects.viewRepo": "Lihat Kode",
+
+    "projects.recent": "Proyek terbaru",
+    "projects.earlier": "Proyek sebelumnya",
+    "projects.openSite": "Buka situs",
+    "projects.openDemo": "Buka demo",
+    "projects.typeLab": "Lab pribadi",
+    "projects.typeTeam": "Proyek tim",
+    "projects.typeClient": "Proyek klien",
+    "iot.title": "IoT Virtual Lab",
+    "iot.note": "Tanpa login",
+    "iot.desc": "Editor visual drag-and-drop untuk proyek IoT: seret komponen elektronik ke ruang kerja 3D, sambungkan kabelnya, tulis kode, lalu jalankan simulasi. Dilengkapi undo/redo, snapping, dan validasi langsung dengan perbaikan sekali klik.",
+    "pijar.title": "Pijar Space",
+    "pijar.note": "Akun demo",
+    "pijar.desc": "Manajemen pelatihan untuk banyak organisasi, dalam bahasa Inggris dan Indonesia: pendaftaran, pemeriksaan dokumen, syarat masuk bersyarat (AND/OR), presensi, hasil, sertifikat, dan impor spreadsheet dengan pratinjau.",
+    "beans.title": "Sharing Beans (Patungan Kopi)",
+    "beans.desc": "Patungan beli kopi untuk Jogja: satu kilo biji kopi dibagi menjadi sepuluh slot 100 gr. Pilih slot, bayar setelah sepuluh slot terisi, lalu ambil kopinya di Yogyakarta.",
+    "silsilah.title": "Silsilah (Family Tree)",
+    "silsilah.desc": "Catatan keluarga yang mengutamakan ponsel, dirender di server dengan Next.js: bagan keluarga interaktif, impor dan ekspor spreadsheet, serta penyuntingan bersamaan yang aman.",
+    "reveliio.title": "Reveliio",
+    "reveliio.note": "Sep — Des 2025",
+    "reveliio.desc": "Asisten analitik dengan navigasi sidebar, folder chat, pesan tersemat, dan umpan balik.",
 
     "p1.badge": "Platform Enterprise",
     "p1.role": "Lead Proyek",
