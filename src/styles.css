@@ -258,4 +258,8 @@ h4:hover > .heading-anchor {
   a.project-link::after {
     content: attr(href);
   }
+  /* Shorter printed address than the link target */
+  a.project-link[data-print-url]::after {
+    content: attr(data-print-url);
+  }
 }
