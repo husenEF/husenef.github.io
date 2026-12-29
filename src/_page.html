@@ -534,6 +534,29 @@
             </div>
           </div>
 
+          <!-- FormLab -->
+          <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium">{{projects.typeLab}}</span>
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-400">{{formlab.note}}</span>
+              </div>
+              <h4 id="project-formlab" class="text-xl font-bold text-slate-900 dark:text-white"><span>{{formlab.title}}</span>{{anchor #project-formlab item formlab.title}}</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{{formlab.desc}}</p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">HTML</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">JavaScript</span>
+                <span class="px-2 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-700/60 font-mono text-slate-600 dark:text-slate-300">Tailwind CSS</span>
+              </div>
+              <a href="https://formlab.husenef.my.id" target="_blank" rel="noopener noreferrer" class="project-link inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brand-500/40 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 transition-colors">
+                <span><span>{{projects.openSite}}</span><span class="sr-only">: FormLab</span></span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
           <!-- Reveliio -->
           <div class="project-card p-5 sm:p-6 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800/80 hover:border-brand-500/40 transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4" data-category="web">
             <div class="space-y-3">
