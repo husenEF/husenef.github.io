@@ -1,6 +1,8 @@
 # Build inputs only; the site is the committed static files.
 node_modules
 src
+scripts
+.github
 package.json
 package-lock.json
 tailwind.config.js
