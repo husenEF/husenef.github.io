@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 // Same settings the page used with the Tailwind Play CDN (which served 3.4.17).
 module.exports = {
-  content: ['./index.html', './assets/main.js'],
+  content: ['./src/_page.html', './assets/main.js'],
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Plus Jakarta Sans Fallback"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {

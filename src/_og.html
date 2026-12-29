@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of the share images (npm run build:og). Not a page of the site. -->
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <base href="{{root}}" />
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 300 800; src: url("assets/fonts/plus-jakarta-sans-latin-v12.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400 600; src: url("assets/fonts/jetbrains-mono-latin-v24.woff2") format("woff2"); }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      position: relative; width: 1200px; height: 630px; overflow: hidden; padding: 72px 80px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        radial-gradient(520px 420px at 12% -5%, rgba(99, 102, 241, .38), transparent 70%),
+        radial-gradient(560px 460px at 98% 70%, rgba(14, 165, 233, .28), transparent 70%),
+        linear-gradient(to right, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 36px 36px,
+        linear-gradient(to bottom, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 36px 36px,
+        #0b0f19;
+      color: #fff; font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .top, .bottom { display: flex; align-items: center; justify-content: space-between; font-family: "JetBrains Mono", monospace; }
+    .mark {
+      width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center;
+      background: linear-gradient(45deg, #4f46e5, #0ea5e9); font-size: 38px; font-weight: 600;
+    }
+    .place { font-size: 26px; color: #cbd5e1; }
+    h1 {
+      width: fit-content; padding-bottom: 12px; font-size: 124px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1;
+      color: transparent; background: linear-gradient(to right, #818cf8, #6366f1, #0ea5e9); -webkit-background-clip: text; background-clip: text;
+    }
+    .role { margin-top: 12px; font-size: 40px; font-weight: 600; color: #e2e8f0; }
+    .chips { display: flex; gap: 14px; }
+    .chips span { padding: 10px 20px; border-radius: 14px; border: 1px solid #334155; background: rgba(30, 41, 59, .8); font-size: 24px; color: #cbd5e1; }
+    .site { font-size: 26px; font-weight: 600; color: #818cf8; }
+  </style>
+</head>
+<body>
+  <div class="top"><div class="mark">HE</div><div class="place">{{hero.location}}</div></div>
+  <div><h1>Husen Efendi</h1><p class="role">{{hero.role}}</p></div>
+  <div class="bottom"><div class="chips"><span>React</span><span>Next.js</span><span>Vue</span><span>React Native</span></div><div class="site">www.husenef.my.id</div></div>
+</body>
+</html>
